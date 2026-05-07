@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Backend Development - CodeLearn</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:'Arial',sans-serif;line-height:1.6;color:#333;background:#f5f5f5;}
+        .header {background:#07689f;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .navbar {display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 2rem;}
+        .logo{font-size:1.8rem;font-weight:bold;color:white;}
+        .nav-links{display:flex;list-style:none;gap:1.5rem;}
+        .nav-links a{color:white;text-decoration:none;font-weight:500;}
+        .container{max-width:900px;margin:0 auto;padding:2rem;}
+        .course-header{background:linear-gradient(135deg,#07689f 0%,#0892a5 100%);color:white;padding:3rem 2rem;border-radius:8px;margin-bottom:2rem;text-align:center;}
+        .course-header h1{font-size:2.5rem;margin-bottom:.5rem;}
+        .lesson{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .lesson h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .lesson h3{color:#0892a5;margin-top:1.5rem;margin-bottom:.8rem;}
+        .lesson p{margin-bottom:1rem;}
+        .code-block{background:#f4f4f4;border-left:4px solid #4dd0e1;padding:1rem;margin:1rem 0;border-radius:4px;font-family:'Courier New',monospace;font-size:.95rem;overflow-x:auto;}
+        .exercise-box{background:#f3e5f5;border-left:4px solid #7b1fa2;padding:1.5rem;margin:1.5rem 0;border-radius:4px;}
+        .exercise-box h4{color:#7b1fa2;margin-bottom:.8rem;}
+        .summary-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:1.5rem;margin:2rem 0;border-radius:4px;}
+        .summary-box h2{color:#2e7d32;border-bottom:3px solid #2e7d32;padding-bottom:.5rem;}
+        .summary-box ul{margin-left:1.5rem;line-height:1.8;}
+        .back-button{display:inline-block;margin-bottom:2rem;padding:10px 20px;background:#ff6b6b;color:white;text-decoration:none;border-radius:5px;}
+        .back-button:hover{background:#ff5252;}
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+        <div class="course-header">
+            <h1>Node.js Backend Development</h1>
+            <p>Learn how to build fast backend servers using Node.js and Express.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Introduction</h2>
+            <p>Node.js is a tool that lets JavaScript run on the server. This means you can build backend apps using the same language used in the browser.</p>
+            <p>With Node.js, you can create APIs, work with databases, and build server-side logic for web applications.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 1: Setting Up Node.js</h2>
+            <p>First, install Node.js from the official website. After installation, open a terminal and check the version:</p>
+            <div class="code-block"><code>node -v
+npm -v</code></div>
+            <p>Next, create a new project folder and initialize it with npm. This creates a <code>package.json</code> file:</p>
+            <div class="code-block"><code>mkdir node-backend
+cd node-backend
+npm init -y</code></div>
+            <h3>What this does</h3>
+            <p><strong>npm init -y</strong> creates a file that stores project settings and dependencies.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a folder named <strong>node-backend</strong>.</li>
+                    <li>Run <code>npm init -y</code> inside that folder.</li>
+                    <li>Open <code>package.json</code> and find the <code>name</code> field.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 2: Hello World Server</h2>
+            <p>Create a file named <code>server.js</code>. This file will start the backend server.</p>
+            <div class="code-block"><code>const http = require('http');
+
+const server = http.createServer((req, res) =&gt; {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain');
+  res.end('Hello from Node.js!');
+});
+
+server.listen(3000, () =&gt; {
+  console.log('Server running on http://localhost:3000');
+});</code></div>
+            <p>Run the server with:</p>
+            <div class="code-block"><code>node server.js</code></div>
+            <p>Open <code>http://localhost:3000</code> in your browser to see the message.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create <code>server.js</code> in your project folder.</li>
+                    <li>Copy the server code above.</li>
+                    <li>Run the server and open the URL in your browser.</li>
+                    <li>Change the message in <code>res.end()</code> and reload.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 3: Using Express</h2>
+            <p>Express is a popular Node.js library that makes creating servers easier.</p>
+            <div class="code-block"><code>npm install express</code></div>
+            <p>Then update <code>server.js</code>:</p>
+            <div class="code-block"><code>const express = require('express');
+const app = express();
+
+app.get('/', (req, res) =&gt; {
+  res.send('Hello from Express!');
+});
+
+app.listen(3000, () =&gt; {
+  console.log('Express server running on http://localhost:3000');
+});</code></div>
+            <p>Express lets you define routes and send responses with fewer lines of code.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Install Express in your project.</li>
+                    <li>Make the root path send a friendly message.</li>
+                    <li>Add a new route <code>/about</code> that returns a short description.</li>
+                    <li>Test both routes in the browser.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 4: Creating APIs</h2>
+            <p>APIs allow your backend to send data. In Express, use <code>res.json()</code> to send JSON data.</p>
+            <div class="code-block"><code>app.get('/api/books', (req, res) =&gt; {
+  res.json([
+    { id: 1, title: 'Learn Node.js' },
+    { id: 2, title: 'Build APIs' }
+  ]);
+});</code></div>
+            <p>Open <code>http://localhost:3000/api/books</code> to see the JSON response.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Add a new route <code>/api/users</code>.</li>
+                    <li>Return an array of user objects.</li>
+                    <li>Each object should include a name and email.</li>
+                    <li>Open the API in your browser to verify the response.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 5: Working with Middleware</h2>
+            <p>Middleware is code that runs before your route handlers. You can use it to parse JSON or log requests.</p>
+            <div class="code-block"><code>app.use(express.json());
+
+app.use((req, res, next) =&gt; {
+  console.log(`${req.method} ${req.url}`);
+  next();
+});</code></div>
+            <p>With <code>express.json()</code>, Express can read JSON data sent in a request.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Add middleware to log every request.</li>
+                    <li>Create a POST route <code>/api/message</code>.</li>
+                    <li>Return the JSON body sent by the client.</li>
+                    <li>Use a tool like Postman or curl to test your POST route.</li>
+                </ol>
+            </div>
+        </div>
+
+                <div class="lesson exam-box">
+            <h2>Node.js Backend Development Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>Which command shows installed Node.js version?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="node -v"> node -v</label>
+                    <label><input type="radio" name="q1" value="npm -v"> npm -v</label>
+                    <label><input type="radio" name="q1" value="node --version"> node --version</label>
+                    <label><input type="radio" name="q1" value="node version"> node version</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which package is used for Express apps?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="express"> express</label>
+                    <label><input type="radio" name="q2" value="socket"> socket</label>
+                    <label><input type="radio" name="q2" value="request"> request</label>
+                    <label><input type="radio" name="q2" value="http"> http</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>Which method sends JSON from Express?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="res.json"> res.json</label>
+                    <label><input type="radio" name="q3" value="res.send"> res.send</label>
+                    <label><input type="radio" name="q3" value="json.send"> json.send</label>
+                    <label><input type="radio" name="q3" value="res.writeJson"> res.writeJson</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>What does app.listen(3000) do?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="Starts the server on port 3000"> Starts the server on port 3000</label>
+                    <label><input type="radio" name="q4" value="Stops the server"> Stops the server</label>
+                    <label><input type="radio" name="q4" value="Sends a response"> Sends a response</label>
+                    <label><input type="radio" name="q4" value="Creates a route"> Creates a route</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>Which file usually starts a Node.js app?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="server.js"> server.js</label>
+                    <label><input type="radio" name="q5" value="app.js"> app.js</label>
+                    <label><input type="radio" name="q5" value="index.html"> index.html</label>
+                    <label><input type="radio" name="q5" value="package.json"> package.json</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the Node.js Backend Development exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary</h2>
+            <ul>
+                <li>Node.js allows JavaScript to run on the server.</li>
+                <li>Use <code>npm init -y</code> to start a Node project.</li>
+                <li>Express simplifies server creation and route handling.</li>
+                <li>APIs can send JSON data to clients.</li>
+                <li>Middleware processes requests before route handlers.</li>
+            </ul>
+            <p>Keep practicing by building more routes, connecting a database, and creating a real backend API.</p>
+        </div>
+    </div>
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "node -v", "q2": "express", "q3": "res.json", "q4": "Starts the server on port 3000", "q5": "server.js"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+

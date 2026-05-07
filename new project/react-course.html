@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js Development - CodeLearn</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Arial',sans-serif;line-height:1.6;color:#333;background:#f5f5f5;}
+        .header{background:#07689f;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 2rem;}
+        .logo{font-size:1.8rem;font-weight:bold;color:white;}
+        .nav-links{display:flex;list-style:none;gap:1.5rem;}
+        .nav-links a{color:white;text-decoration:none;font-weight:500;}
+        .container{max-width:900px;margin:0 auto;padding:2rem;}
+        .course-header{background:linear-gradient(135deg,#07689f 0%,#0892a5 100%);color:white;padding:3rem 2rem;border-radius:8px;margin-bottom:2rem;text-align:center;}
+        .course-header h1{font-size:2.5rem;margin-bottom:.5rem;}
+        .lesson{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .lesson h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .lesson p{margin-bottom:1rem;}
+        .code-block{background:#f4f4f4;border-left:4px solid #4dd0e1;padding:1rem;margin:1rem 0;border-radius:4px;font-family:'Courier New',monospace;font-size:.95rem;overflow-x:auto;}
+        .exercise-box{background:#f3e5f5;border-left:4px solid #7b1fa2;padding:1.5rem;margin:1.5rem 0;border-radius:4px;}
+        .exercise-box h4{color:#7b1fa2;margin-bottom:.8rem;}
+        .summary-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:1.5rem;margin:2rem 0;border-radius:4px;}
+        .summary-box h2{color:#2e7d32;border-bottom:3px solid #2e7d32;padding-bottom:.5rem;}
+        .summary-box ul{margin-left:1.5rem;line-height:1.8;}
+        .back-button{display:inline-block;margin-bottom:2rem;padding:10px 20px;background:#ff6b6b;color:white;text-decoration:none;border-radius:5px;}
+        .back-button:hover{background:#ff5252;}
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+        <div class="course-header">
+            <h1>React.js Development</h1>
+            <p>Learn React to build modern, component-driven web applications.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Introduction</h2>
+            <p>React is a JavaScript library for building user interfaces. It uses components to make reusable UI pieces and manages state efficiently.</p>
+            <p>In this course, you'll learn how React creates dynamic experiences and how to start building apps quickly.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 1: React Setup and JSX</h2>
+            <p>JSX is a syntax that looks like HTML inside JavaScript.</p>
+            <div class="code-block"><code>import React from 'react';
+import ReactDOM from 'react-dom';
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello, React!&lt;/h1&gt;
+    &lt;/div&gt;
+  );
+}
+
+ReactDOM.render(&lt;App /&gt;, document.getElementById('root'));</code></div>
+            <p>Create a React app using <code>npx create-react-app my-app</code> or your preferred setup.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a React app.</li>
+                    <li>Replace default content with a custom heading.</li>
+                    <li>Run the app and view it in the browser.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 2: Components and Props</h2>
+            <p>Components are reusable UI blocks. Props let you pass data into them.</p>
+            <div class="code-block"><code>function Greeting(props) {
+  return &lt;h2&gt;Hello, {props.name}!&lt;/h2&gt;;
+}
+
+function App() {
+  return &lt;Greeting name="Alex" /&gt;;
+}</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a <code>Greeting</code> component.</li>
+                    <li>Pass a name prop to it.</li>
+                    <li>Render it inside <code>App</code>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 3: State and Events</h2>
+            <p>State keeps track of changing data inside a component.</p>
+            <div class="code-block"><code>import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() => setCount(count + 1)}&gt;Add&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a counter component.</li>
+                    <li>Add buttons to increase and decrease the count.</li>
+                    <li>Render the counter in your app.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 4: Lists and Conditional Rendering</h2>
+            <p>Render lists using the <code>map()</code> method and show conditional content with ternaries.</p>
+            <div class="code-block"><code>const tasks = ['Learn React', 'Build App', 'Deploy'];
+
+function App() {
+  return (
+    &lt;div&gt;
+      {tasks.map((task, index) =&gt; (
+        &lt;li key={index}&gt;{task}&lt;/li&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a task list using an array.</li>
+                    <li>Render each task on the page.</li>
+                    <li>Add a message when the list is empty.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 5: React Router and API Data</h2>
+            <p>React Router helps add navigation. Fetch API data to show dynamic content.</p>
+            <div class="code-block"><code>import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;nav&gt;
+        &lt;Link to="/"&gt;Home&lt;/Link&gt;
+        &lt;Link to="/about"&gt;About&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element=&lt;Home /&gt; /&gt;
+        &lt;Route path="/about" element=&lt;About /&gt; /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Install React Router with <code>npm install react-router-dom</code>.</li>
+                    <li>Create two routes: home and about.</li>
+                    <li>Build a simple navigation bar.</li>
+                </ol>
+            </div>
+        </div>
+
+                <div class="lesson exam-box">
+            <h2>React.js Development Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>JSX allows you to write what inside JavaScript?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="HTML-like elements"> HTML-like elements</label>
+                    <label><input type="radio" name="q1" value="CSS styles"> CSS styles</label>
+                    <label><input type="radio" name="q1" value="SQL queries"> SQL queries</label>
+                    <label><input type="radio" name="q1" value="JSON objects"> JSON objects</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which hook stores component state?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="useState"> useState</label>
+                    <label><input type="radio" name="q2" value="useEffect"> useEffect</label>
+                    <label><input type="radio" name="q2" value="useReducer"> useReducer</label>
+                    <label><input type="radio" name="q2" value="useContext"> useContext</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>How do you pass data into a component?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="props"> props</label>
+                    <label><input type="radio" name="q3" value="state"> state</label>
+                    <label><input type="radio" name="q3" value="hooks"> hooks</label>
+                    <label><input type="radio" name="q3" value="context"> context</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>Which method renders a React component tree?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="ReactDOM.render"> ReactDOM.render</label>
+                    <label><input type="radio" name="q4" value="renderDOM()"> renderDOM()</label>
+                    <label><input type="radio" name="q4" value="createElement()"> createElement()</label>
+                    <label><input type="radio" name="q4" value="mountComponent()"> mountComponent()</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>Which array method creates a list?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="map"> map</label>
+                    <label><input type="radio" name="q5" value="filter"> filter</label>
+                    <label><input type="radio" name="q5" value="forEach"> forEach</label>
+                    <label><input type="radio" name="q5" value="reduce"> reduce</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the React.js Development exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary</h2>
+            <ul>
+                <li>React uses components and JSX to build UI.</li>
+                <li>Props pass data into components.</li>
+                <li>State lets components update dynamically.</li>
+                <li>Lists and conditional rendering display data cleanly.</li>
+                <li>React Router adds navigation for single-page apps.</li>
+            </ul>
+            <p>Practice by building a small React app with multiple components and interactive state.</p>
+        </div>
+    </div>
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "HTML-like elements", "q2": "useState", "q3": "props", "q4": "ReactDOM.render", "q5": "map"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+

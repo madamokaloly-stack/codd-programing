@@ -1,0 +1,329 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Learn Programming</title>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">learn code</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Learn Coding Today</h1>
+            <p>Master programming skills with our comprehensive courses</p>
+            <button class="cta-button">Start Learning</button>
+        </div>
+        <div class="hero-image">
+            <img src="1.png" alt="Coding illustration">
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <h2>Our Courses</h2>
+        <div class="courses-grid">
+            <!-- Course 1: Python -->
+            <div class="course-card" onclick="toggleCourse(this)">
+                <div class="course-icon">🐍</div>
+                <h3>Python Programming</h3>
+                <p>Learn the basics of Python, one of the most popular programming languages for beginners and professionals.</p>
+                <div class="course-details">
+                    <span class="level">Beginner</span>
+                    <span class="duration">6 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ Variables and Data Types</li>
+                        <li>✓ Control Flow & Loops</li>
+                        <li>✓ Functions & Modules</li>
+                        <li>✓ Object-Oriented Programming</li>
+                        <li>✓ File Handling</li>
+                        <li>✓ Final Project</li>
+                    </ul>
+                </div>
+                <a href="python-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning Python</a>
+            </div>
+
+            <!-- Course 2: JavaScript -->
+            <div class="course-card" onclick="toggleCourse(this)">
+                <div class="course-icon">⚡</div>
+                <h3>JavaScript Fundamentals</h3>
+                <p>Master JavaScript to build interactive web applications and understand the fundamentals of web development.</p>
+                <div class="course-details">
+                    <span class="level">Beginner</span>
+                    <span class="duration">8 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ Variables & Operators</li>
+                        <li>✓ Functions & Scope</li>
+                        <li>✓ DOM Manipulation</li>
+                        <li>✓ Events & Event Listeners</li>
+                        <li>✓ Async Programming</li>
+                        <li>✓ Real-world Project</li>
+                    </ul>
+                </div>
+                <a href="javascript-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning JavaScript</a>
+            </div>
+
+            <!-- Course 3: HTML & CSS -->
+            <div class="course-card" onclick="if(!event.target.href) toggleCourse(this)">
+                <div class="course-icon">🎨</div>
+                <h3>HTML & CSS</h3>
+                <p>Build beautiful web pages with HTML5 and CSS3. Learn responsive design and modern web standards.</p>
+                <div class="course-details">
+                    <span class="level">Beginner</span>
+                    <span class="duration">5 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ HTML5 Basics & Structure</li>
+                        <li>✓ CSS Styling & Selectors</li>
+                        <li>✓ Flexbox Layout</li>
+                        <li>✓ CSS Grid</li>
+                        <li>✓ Responsive Design</li>
+                        <li>✓ Portfolio Website</li>
+                    </ul>
+                </div>
+                <a href="html-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning HTML</a>
+            </div>
+
+            <!-- Course 4: React -->
+            <div class="course-card" onclick="toggleCourse(this)">
+                <div class="course-icon">⚛️</div>
+                <h3>React.js Development</h3>
+                <p>Build dynamic user interfaces with React. Learn components, hooks, and state management.</p>
+                <div class="course-details">
+                    <span class="level">Intermediate</span>
+                    <span class="duration">8 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ React Fundamentals</li>
+                        <li>✓ Components & Props</li>
+                        <li>✓ State & Hooks</li>
+                        <li>✓ Routing & Navigation</li>
+                        <li>✓ API Integration</li>
+                        <li>✓ Build Full App</li>
+                    </ul>
+                </div>
+                <a href="react-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning React</a>
+            </div>
+
+            <!-- Course 5: Java -->
+            <div class="course-card" onclick="toggleCourse(this)">
+                <div class="course-icon">☕</div>
+                <h3>Java Programming</h3>
+                <p>Learn object-oriented programming with Java. Build robust applications for enterprise environments.</p>
+                <div class="course-details">
+                    <span class="level">Intermediate</span>
+                    <span class="duration">10 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ Java Syntax & Basics</li>
+                        <li>✓ OOP Concepts</li>
+                        <li>✓ Conditionals & Loops</li>
+                        <li>✓ Methods & Classes</li>
+                        <li>✓ File I/O</li>
+                        <li>✓ Mini Java Projects</li>
+                    </ul>
+                </div>
+                <a href="java-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning Java</a>
+            </div>
+
+            <!-- Course 6: Database Design -->
+            <div class="course-card" onclick="toggleCourse(this)">
+                <div class="course-icon">🗄️</div>
+                <h3>Database & SQL</h3>
+                <p>Master SQL and database design. Learn to manage and query data efficiently with relational databases.</p>
+                <div class="course-details">
+                    <span class="level">Intermediate</span>
+                    <span class="duration">6 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ Database Fundamentals</li>
+                        <li>✓ SQL SELECT & INSERT</li>
+                        <li>✓ Filtering & Sorting</li>
+                        <li>✓ UPDATE & DELETE</li>
+                        <li>✓ Table Design</li>
+                        <li>✓ Joins</li>
+                    </ul>
+                </div>
+                <a href="sql-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning SQL</a>
+            </div>
+
+            <!-- Course 7: Node.js -->
+            <div class="course-card" onclick="toggleCourse(this)">
+                <div class="course-icon">🟢</div>
+                <h3>Node.js Backend Development</h3>
+                <p>Build scalable server-side applications using Node.js. Learn API development and backend architecture.</p>
+                <div class="course-details">
+                    <span class="level">Intermediate</span>
+                    <span class="duration">8 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ Node.js Setup</li>
+                        <li>✓ HTTP Servers</li>
+                        <li>✓ Express Framework</li>
+                        <li>✓ APIs & Routing</li>
+                        <li>✓ Middleware</li>
+                        <li>✓ Deployment Basics</li>
+                    </ul>
+                </div>
+                <a href="node-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning Node.js</a>
+            </div>
+
+            <!-- Course 8: Web Development -->
+            <div class="course-card" onclick="toggleCourse(this)">
+                <div class="course-icon">🌐</div>
+                <h3>Full Stack Web Development</h3>
+                <p>Complete full-stack training combining frontend, backend, and databases to build complete web applications.</p>
+                <div class="course-details">
+                    <span class="level">Advanced</span>
+                    <span class="duration">12 weeks</span>
+                </div>
+                <div class="course-modules" style="display: none;">
+                    <h4>Course Modules:</h4>
+                    <ul>
+                        <li>✓ Frontend Basics</li>
+                        <li>✓ Backend APIs</li>
+                        <li>✓ Database Integration</li>
+                        <li>✓ Authentication</li>
+                        <li>✓ Deployment</li>
+                        <li>✓ Final Capstone Project</li>
+                    </ul>
+                </div>
+                <a href="fullstack-course.html" class="enroll-btn" onclick="event.stopPropagation()">Start Learning Full Stack</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Showcase -->
+    <section class="image-showcase">
+        <h2>Learning with Visuals</h2>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="2.png" alt="Web Design">
+                <p>Eye-catching web design examples.</p>
+            </div>
+            <div class="image-card">
+                <img src="3.png" alt="Code editor">
+                <p>Real coding workspaces and examples.</p>
+            </div>
+            <div class="image-card">
+                <img src="4.png" alt="Project collaboration">
+                <p>Hands-on projects and team collaboration.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleCourse(card) {
+            const modules = card.querySelector('.course-modules');
+            if (!modules) return;
+            const isVisible = modules.style.display === 'block';
+            modules.style.display = isVisible ? 'none' : 'block';
+            card.classList.toggle('active', !isVisible);
+        }
+    </script>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <h2>Why Choose CodeLearn?</h2>
+        <div class="features">
+            <div class="feature">
+                <h4>Expert Instructors</h4>
+                <p>Learn from industry professionals with years of experience</p>
+            </div>
+            <div class="feature">
+                <h4>Flexible Learning</h4>
+                <p>Study at your own pace with lifetime access to course materials</p>
+            </div>
+            <div class="feature">
+                <h4>Hands-on Projects</h4>
+                <p>Build real projects and create a portfolio while learning</p>
+            </div>
+            <div class="feature">
+                <h4>Lifetime Support</h4>
+                <p>Get help from instructors and community throughout your journey</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2>Contact Us</h2>
+        <div class="contact-content">
+            <div class="contact-card">
+                <h4>Send us a message</h4>
+                <p>Have a question about a course or want help choosing the right track? Reach out anytime.</p>
+                <a href="mailto:hello@codelearn.com">hello@codelearn.com</a>
+            </div>
+            <div class="contact-card">
+                <h4>Join our community</h4>
+                <p>Connect with other learners, share progress, and get support.</p>
+                <p>Discord: <strong>codelearn-support</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CodeLearn</h4>
+                <p>Your gateway to coding excellence</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>Facebook | Twitter | LinkedIn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CodeLearn. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

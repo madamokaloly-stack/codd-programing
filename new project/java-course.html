@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Programming - CodeLearn</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Arial',sans-serif;line-height:1.6;color:#333;background:#f5f5f5;}
+        .header{background:#07689f;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 2rem;}
+        .logo{font-size:1.8rem;font-weight:bold;color:white;}
+        .nav-links{display:flex;list-style:none;gap:1.5rem;}
+        .nav-links a{color:white;text-decoration:none;font-weight:500;}
+        .container{max-width:900px;margin:0 auto;padding:2rem;}
+        .course-header{background:linear-gradient(135deg,#07689f 0%,#0892a5 100%);color:white;padding:3rem 2rem;border-radius:8px;margin-bottom:2rem;text-align:center;}
+        .course-header h1{font-size:2.5rem;margin-bottom:.5rem;}
+        .lesson{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .lesson h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .lesson p{margin-bottom:1rem;}
+        .code-block{background:#f4f4f4;border-left:4px solid #4dd0e1;padding:1rem;margin:1rem 0;border-radius:4px;font-family:'Courier New',monospace;font-size:.95rem;overflow-x:auto;}
+        .exercise-box{background:#f3e5f5;border-left:4px solid #7b1fa2;padding:1.5rem;margin:1.5rem 0;border-radius:4px;}
+        .exercise-box h4{color:#7b1fa2;margin-bottom:.8rem;}
+        .summary-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:1.5rem;margin:2rem 0;border-radius:4px;}
+        .summary-box h2{color:#2e7d32;border-bottom:3px solid #2e7d32;padding-bottom:.5rem;}
+        .summary-box ul{margin-left:1.5rem;line-height:1.8;}
+        .back-button{display:inline-block;margin-bottom:2rem;padding:10px 20px;background:#ff6b6b;color:white;text-decoration:none;border-radius:5px;}
+        .back-button:hover{background:#ff5252;}
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+        <div class="course-header">
+            <h1>Java Programming</h1>
+            <p>Learn Java basics and write your first Java programs.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Introduction</h2>
+            <p>Java is a versatile language used in web apps, mobile apps, and games. It runs on many platforms using the Java Virtual Machine.</p>
+            <p>These lessons cover Java syntax, object-oriented concepts, and building simple programs.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 1: Java Setup and Hello World</h2>
+            <p>Install the JDK and create a file named <code>HelloWorld.java</code>.</p>
+            <div class="code-block"><code>public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}</code></div>
+            <p>Compile and run:</p>
+            <div class="code-block"><code>javac HelloWorld.java
+java HelloWorld</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create <code>HelloWorld.java</code>.</li>
+                    <li>Change the message to your own greeting.</li>
+                    <li>Compile and run the program.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 2: Variables and Types</h2>
+            <p>Java uses typed variables like <code>int</code>, <code>double</code>, and <code>String</code>.</p>
+            <div class="code-block"><code>int age = 25;
+double price = 9.99;
+String name = "Maya";
+boolean active = true;
+
+System.out.println(name + " is " + age + " years old.");</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create variables for name, age, and salary.</li>
+                    <li>Print a sentence using those variables.</li>
+                    <li>Change values and rerun the program.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 3: Conditionals</h2>
+            <p>Use <code>if</code> and <code>else</code> to make decisions.</p>
+            <div class="code-block"><code>int score = 75;
+if (score >= 90) {
+    System.out.println("A grade");
+} else if (score >= 80) {
+    System.out.println("B grade");
+} else {
+    System.out.println("Keep practicing");
+}</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Write a program that checks if a number is even or odd.</li>
+                    <li>Use <code>if</code> and <code>else</code> to print the result.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 4: Loops</h2>
+            <p>Loops repeat actions. Java has <code>for</code> and <code>while</code> loops.</p>
+            <div class="code-block"><code>for (int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+
+int count = 0;
+while (count < 5) {
+    System.out.println(count);
+    count++;
+}</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Write a <code>for</code> loop that prints numbers 1 to 10.</li>
+                    <li>Write a <code>while</code> loop that prints the first five multiples of 3.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 5: Classes and Objects</h2>
+            <p>Java is object-oriented. Use classes to create reusable blueprints.</p>
+            <div class="code-block"><code>public class Student {
+    String name;
+    int age;
+
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public void greet() {
+        System.out.println("Hello, " + name);
+    }
+}
+
+Student student = new Student("Lina", 20);
+student.greet();</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a class <code>Person</code> with fields for name and age.</li>
+                    <li>Add a method that prints a greeting.</li>
+                    <li>Create an object and call the method.</li>
+                </ol>
+            </div>
+        </div>
+
+                <div class="lesson exam-box">
+            <h2>Java Programming Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>What is the correct signature for the main method?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="public static void main(String[] args)"> public static void main(String[] args)</label>
+                    <label><input type="radio" name="q1" value="public void main(String[] args)"> public void main(String[] args)</label>
+                    <label><input type="radio" name="q1" value="static public void main(String args[])"> static public void main(String args[])</label>
+                    <label><input type="radio" name="q1" value="public main(String[] args)"> public main(String[] args)</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which keyword declares an integer?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="int"> int</label>
+                    <label><input type="radio" name="q2" value="integer"> integer</label>
+                    <label><input type="radio" name="q2" value="num"> num</label>
+                    <label><input type="radio" name="q2" value="var"> var</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>How do you check if score is 90 or higher?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="if (score >= 90)"> if (score >= 90)</label>
+                    <label><input type="radio" name="q3" value="if score >= 90:"> if score >= 90:</label>
+                    <label><input type="radio" name="q3" value="if score => 90"> if score => 90</label>
+                    <label><input type="radio" name="q3" value="if score > 90"> if score > 90</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>Which loop uses a counter variable in Java?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="for"> for</label>
+                    <label><input type="radio" name="q4" value="while"> while</label>
+                    <label><input type="radio" name="q4" value="foreach"> foreach</label>
+                    <label><input type="radio" name="q4" value="repeat"> repeat</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>How do you define a Student class?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="public class Student {"> public class Student {</label>
+                    <label><input type="radio" name="q5" value="class Student {"> class Student {</label>
+                    <label><input type="radio" name="q5" value="public Student class {"> public Student class {</label>
+                    <label><input type="radio" name="q5" value="define class Student {"> define class Student {</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the Java Programming exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary</h2>
+            <ul>
+                <li>Java programs use a main method to start.</li>
+                <li>Variables must have a type.</li>
+                <li>Conditionals control logic flow.</li>
+                <li>Loops repeat code automatically.</li>
+                <li>Classes and objects organize reusable code.</li>
+            </ul>
+            <p>Build small Java programs and practice by creating classes that represent real objects.</p>
+        </div>
+    </div>
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "public static void main(String[] args)", "q2": "int", "q3": "if (score >= 90)", "q4": "for", "q5": "public class Student {"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+

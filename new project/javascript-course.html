@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Fundamentals - CodeLearn</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Arial',sans-serif;line-height:1.6;color:#333;background:#f5f5f5;}
+        .header{background:#07689f;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 2rem;}
+        .logo{font-size:1.8rem;font-weight:bold;color:white;}
+        .nav-links{display:flex;list-style:none;gap:1.5rem;}
+        .nav-links a{color:white;text-decoration:none;font-weight:500;}
+        .container{max-width:900px;margin:0 auto;padding:2rem;}
+        .course-header{background:linear-gradient(135deg,#07689f 0%,#0892a5 100%);color:white;padding:3rem 2rem;border-radius:8px;margin-bottom:2rem;text-align:center;}
+        .course-header h1{font-size:2.5rem;margin-bottom:.5rem;}
+        .lesson{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .lesson h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .lesson h3{color:#0892a5;margin-top:1.5rem;margin-bottom:.8rem;}
+        .lesson p{margin-bottom:1rem;}
+        .code-block{background:#f4f4f4;border-left:4px solid #4dd0e1;padding:1rem;margin:1rem 0;border-radius:4px;font-family:'Courier New',monospace;font-size:.95rem;overflow-x:auto;}
+        .exercise-box{background:#f3e5f5;border-left:4px solid #7b1fa2;padding:1.5rem;margin:1.5rem 0;border-radius:4px;}
+        .exercise-box h4{color:#7b1fa2;margin-bottom:.8rem;}
+        .summary-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:1.5rem;margin:2rem 0;border-radius:4px;}
+        .summary-box h2{color:#2e7d32;border-bottom:3px solid #2e7d32;padding-bottom:.5rem;}
+        .summary-box ul{margin-left:1.5rem;line-height:1.8;}
+        .back-button{display:inline-block;margin-bottom:2rem;padding:10px 20px;background:#ff6b6b;color:white;text-decoration:none;border-radius:5px;}
+        .back-button:hover{background:#ff5252;}
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+        <div class="course-header">
+            <h1>JavaScript Fundamentals</h1>
+            <p>Learn the core JavaScript concepts to build interactive web pages.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Introduction</h2>
+            <p>JavaScript is the language that adds interactivity to websites. It runs in the browser and can respond to user actions.</p>
+            <p>This course covers the basics of variables, functions, DOM, events, and more.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 1: JavaScript Basics</h2>
+            <p>JavaScript can be written directly in an HTML file inside a <code>&lt;script&gt;</code> tag.</p>
+            <div class="code-block"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;h1&gt;JavaScript Example&lt;/h1&gt;
+    &lt;script&gt;
+      console.log('Hello, JavaScript!');
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create an HTML file and add a script section.</li>
+                    <li>Use <code>console.log()</code> to print your name.</li>
+                    <li>Open the browser console to view the output.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 2: Variables and Types</h2>
+            <p>Variables store values, such as text and numbers.</p>
+            <div class="code-block"><code>let name = 'Alex';
+const age = 20;
+let isStudent = true;
+console.log(name, age, isStudent);</code></div>
+            <p>Use <code>let</code> for values that can change and <code>const</code> for values that stay the same.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create variables for your name, city, and age.</li>
+                    <li>Print them to the console.</li>
+                    <li>Change one variable and print again.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 3: Functions</h2>
+            <p>Functions are reusable blocks of code.</p>
+            <div class="code-block"><code>function greet(name) {
+  return 'Hello, ' + name;
+}
+
+console.log(greet('Alex'));</code></div>
+            <p>Call functions to use them again and again.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a function that adds two numbers.</li>
+                    <li>Create a function that returns a greeting message.</li>
+                    <li>Call both functions and log the results.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 4: DOM Manipulation</h2>
+            <p>The DOM is the structure of the web page. JavaScript can change page content.</p>
+            <div class="code-block"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;h1 id="title"&gt;Hello&lt;/h1&gt;
+    &lt;script&gt;
+      document.getElementById('title').textContent = 'Hello, World!';
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Add a paragraph with an id.</li>
+                    <li>Use JavaScript to change the paragraph text.</li>
+                    <li>Try changing the style color too.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 5: Events</h2>
+            <p>Events happen when users click, type, or move the mouse.</p>
+            <div class="code-block"><code>&lt;button id="btn"&gt;Click Me&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById('btn').addEventListener('click', () =&gt; {
+    alert('Button clicked!');
+  });
+&lt;/script&gt;</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a button and add a click event.</li>
+                    <li>Show a message when the button is clicked.</li>
+                    <li>Add another event, like <code>mouseover</code>.</li>
+                </ol>
+            </div>
+        </div>
+
+                <div class="lesson exam-box">
+            <h2>JavaScript Fundamentals Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>Which function prints to the browser console?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="console.log"> console.log</label>
+                    <label><input type="radio" name="q1" value="console.print"> console.print</label>
+                    <label><input type="radio" name="q1" value="print"> print</label>
+                    <label><input type="radio" name="q1" value="log.console"> log.console</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which keyword declares a variable that can change?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="let"> let</label>
+                    <label><input type="radio" name="q2" value="const"> const</label>
+                    <label><input type="radio" name="q2" value="var"> var</label>
+                    <label><input type="radio" name="q2" value="static"> static</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>How do you add a click listener?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="addEventListener"> addEventListener</label>
+                    <label><input type="radio" name="q3" value="setEvent"> setEvent</label>
+                    <label><input type="radio" name="q3" value="click()"> click()</label>
+                    <label><input type="radio" name="q3" value="onClick"> onClick</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>How do you select an element by its id?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="document.getElementById"> document.getElementById</label>
+                    <label><input type="radio" name="q4" value="document.querySelectorAll"> document.querySelectorAll</label>
+                    <label><input type="radio" name="q4" value="window.getElementById"> window.getElementById</label>
+                    <label><input type="radio" name="q4" value="document.find"> document.find</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>Which keyword starts a reusable function?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="function"> function</label>
+                    <label><input type="radio" name="q5" value="func"> func</label>
+                    <label><input type="radio" name="q5" value="repeat"> repeat</label>
+                    <label><input type="radio" name="q5" value="loop"> loop</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the JavaScript Fundamentals exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary</h2>
+            <ul>
+                <li>JavaScript makes web pages interactive.</li>
+                <li>Use <code>let</code> and <code>const</code> for variables.</li>
+                <li>Functions save reusable code.</li>
+                <li>The DOM is the page structure that JavaScript can change.</li>
+                <li>Events let the page respond to user actions.</li>
+            </ul>
+            <p>Keep practicing by building a small interactive web page with buttons and dynamic text.</p>
+        </div>
+    </div>
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "console.log", "q2": "let", "q3": "addEventListener", "q4": "document.getElementById", "q5": "function"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+

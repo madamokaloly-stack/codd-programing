@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming - CodeLearn</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Arial',sans-serif;line-height:1.6;color:#333;background:#f5f5f5;}
+        .header{background:#07689f;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 2rem;}
+        .logo{font-size:1.8rem;font-weight:bold;color:white;}
+        .nav-links{display:flex;list-style:none;gap:1.5rem;}
+        .nav-links a{color:white;text-decoration:none;font-weight:500;}
+        .container{max-width:900px;margin:0 auto;padding:2rem;}
+        .course-header{background:linear-gradient(135deg,#07689f 0%,#0892a5 100%);color:white;padding:3rem 2rem;border-radius:8px;margin-bottom:2rem;text-align:center;}
+        .course-header h1{font-size:2.5rem;margin-bottom:.5rem;}
+        .lesson{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .lesson h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .lesson h3{color:#0892a5;margin-top:1.5rem;margin-bottom:.8rem;}
+        .lesson p{margin-bottom:1rem;}
+        .code-block{background:#f4f4f4;border-left:4px solid #4dd0e1;padding:1rem;margin:1rem 0;border-radius:4px;font-family:'Courier New',monospace;font-size:.95rem;overflow-x:auto;}
+        .exercise-box{background:#f3e5f5;border-left:4px solid #7b1fa2;padding:1.5rem;margin:1.5rem 0;border-radius:4px;}
+        .exercise-box h4{color:#7b1fa2;margin-bottom:.8rem;}
+        .summary-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:1.5rem;margin:2rem 0;border-radius:4px;}
+        .summary-box h2{color:#2e7d32;border-bottom:3px solid #2e7d32;padding-bottom:.5rem;}
+        .summary-box ul{margin-left:1.5rem;line-height:1.8;}
+        .back-button{display:inline-block;margin-bottom:2rem;padding:10px 20px;background:#ff6b6b;color:white;text-decoration:none;border-radius:5px;}
+        .back-button:hover{background:#ff5252;}
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+        <div class="course-header">
+            <h1>Python Programming</h1>
+            <p>Learn Python from scratch with easy examples and beginner-friendly lessons.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Introduction</h2>
+            <p>Python is a popular programming language that is easy to read and write. It's used for web apps, data science, automation, and more.</p>
+            <p>In this course, you will learn Python basics and write your first programs.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 1: Python Setup and First Program</h2>
+            <p>Install Python from python.org. Then open a terminal and run this:</p>
+            <div class="code-block"><code>python --version</code></div>
+            <p>Create a file called <code>hello.py</code> and write:</p>
+            <div class="code-block"><code>print('Hello, Python!')</code></div>
+            <p>Run it with:</p>
+            <div class="code-block"><code>python hello.py</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create <code>hello.py</code>.</li>
+                    <li>Print your name instead of "Hello, Python!".</li>
+                    <li>Run the file and check the output.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 2: Variables and Data Types</h2>
+            <p>Variables store values. Python can store numbers, text, and more.</p>
+            <div class="code-block"><code>name = 'Alice'
+age = 25
+price = 19.99
+is_valid = True
+
+print(name)
+print(age)
+print(price)
+print(is_valid)</code></div>
+            <p>Strings are text. Numbers can be integers or decimals. Booleans are True or False.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create variables for your name, age, and favorite number.</li>
+                    <li>Print each variable.</li>
+                    <li>Change one value and rerun the program.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 3: Control Flow</h2>
+            <p>Control flow lets your program make decisions with <code>if</code> statements.</p>
+            <div class="code-block"><code>age = 18
+if age &gt;= 18:
+    print('You are an adult.')
+else:
+    print('You are a minor.')</code></div>
+            <p>Use <code>elif</code> for multiple choices.</p>
+            <div class="code-block"><code>score = 85
+if score &gt;= 90:
+    print('A')
+elif score &gt;= 80:
+    print('B')
+else:
+    print('C')</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Write a program that checks if a number is positive or negative.</li>
+                    <li>Write another program that prints a message based on your grade.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 4: Loops</h2>
+            <p>Loops repeat actions. Use <code>for</code> and <code>while</code> loops.</p>
+            <div class="code-block"><code>for i in range(5):
+    print(i)
+
+count = 0
+while count &lt; 5:
+    print(count)
+    count += 1</code></div>
+            <p>The <code>range()</code> function creates a list of numbers.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Write a loop that prints numbers 1 to 10.</li>
+                    <li>Write a <code>while</code> loop that prints even numbers under 20.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 5: Functions and Lists</h2>
+            <p>Functions group reusable code. Lists store multiple values.</p>
+            <div class="code-block"><code>def greet(name):
+    return f'Hello, {name}!'
+
+print(greet('Alice'))
+
+fruits = ['apple', 'banana', 'orange']
+for fruit in fruits:
+    print(fruit)</code></div>
+            <p>Use functions to keep code clean and lists to handle multiple items.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a function that adds two numbers.</li>
+                    <li>Create a list of your favorite foods.</li>
+                    <li>Print each food using a loop.</li>
+                </ol>
+            </div>
+        </div>
+
+                <div class="lesson exam-box">
+            <h2>Python Programming Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>How do you print text in Python?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="print('Hello')"> print('Hello')</label>
+                    <label><input type="radio" name="q1" value="echo 'Hello'"> echo 'Hello'</label>
+                    <label><input type="radio" name="q1" value="console.log('Hello')"> console.log('Hello')</label>
+                    <label><input type="radio" name="q1" value="printf('Hello')"> printf('Hello')</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which keyword is used after if in Python?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="elif"> elif</label>
+                    <label><input type="radio" name="q2" value="else if"> else if</label>
+                    <label><input type="radio" name="q2" value="elseif"> elseif</label>
+                    <label><input type="radio" name="q2" value="else"> else</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>How do you repeat five times in Python?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="for i in range(5):"> for i in range(5):</label>
+                    <label><input type="radio" name="q3" value="while i < 5:"> while i < 5:</label>
+                    <label><input type="radio" name="q3" value="repeat 5 times:"> repeat 5 times:</label>
+                    <label><input type="radio" name="q3" value="for (i=0; i<5; i++)"> for (i=0; i<5; i++)</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>Which syntax creates a list?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="['apple','banana']"> ['apple','banana']</label>
+                    <label><input type="radio" name="q4" value="{ 'apple','banana' }"> { 'apple','banana' }</label>
+                    <label><input type="radio" name="q4" value="('apple','banana')"> ('apple','banana')</label>
+                    <label><input type="radio" name="q4" value="<apple, banana>"> <apple, banana></label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>Which keyword defines a function?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="def"> def</label>
+                    <label><input type="radio" name="q5" value="function"> function</label>
+                    <label><input type="radio" name="q5" value="func"> func</label>
+                    <label><input type="radio" name="q5" value="lambda"> lambda</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the Python Programming exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary</h2>
+            <ul>
+                <li>Python is simple and good for beginners.</li>
+                <li>Use <code>print()</code> to show text.</li>
+                <li>Variables store information like text and numbers.</li>
+                <li><code>if</code> statements make choices.</li>
+                <li>Loops repeat code automatically.</li>
+                <li>Functions help organize reusable code.</li>
+            </ul>
+            <p>Continue by building small Python programs and practicing the examples above.</p>
+        </div>
+    </div>
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "print('Hello')", "q2": "elif", "q3": "for i in range(5):", "q4": "['apple','banana']", "q5": "def"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+

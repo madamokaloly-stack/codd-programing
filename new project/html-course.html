@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Basics Course - CodeLearn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background-color: #07689f;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #4dd0e1;
+        }
+
+        .back-button {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 2rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #ff5252;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, #07689f 0%, #0892a5 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .course-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-header p {
+            font-size: 1.1rem;
+        }
+
+        .lesson {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .lesson h2 {
+            color: #07689f;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #4dd0e1;
+            padding-bottom: 0.5rem;
+        }
+
+        .lesson h3 {
+            color: #0892a5;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .lesson p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .code-block {
+            background-color: #f4f4f4;
+            border-left: 4px solid #4dd0e1;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .code-block code {
+            color: #333;
+        }
+
+        .example-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .example-box strong {
+            color: #1976d2;
+        }
+
+        .exercise-box {
+            background-color: #f3e5f5;
+            border-left: 4px solid #7b1fa2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .exercise-box h4 {
+            color: #7b1fa2;
+            margin-bottom: 0.8rem;
+        }
+
+        .exercise-box ol {
+            margin-left: 1.5rem;
+        }
+
+        .exercise-box li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .summary-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #2e7d32;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .summary-box h2 {
+            color: #2e7d32;
+            border-bottom: 3px solid #2e7d32;
+        }
+
+        .summary-box ul {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .summary-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        .tip {
+            background-color: #fff3e0;
+            border-left: 4px solid #f57c00;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .tip strong {
+            color: #f57c00;
+        }
+
+        .footer {
+            background-color: #07689f;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        ul li {
+            margin-bottom: 0.5rem;
+        }
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+
+        <!-- Course Header -->
+        <div class="course-header">
+            <h1>HTML Basics Course</h1>
+            <p>Learn the Foundation of Web Development</p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="lesson">
+            <h2>Introduction: What is HTML?</h2>
+            <p>Welcome to the HTML Basics Course! Before we start building websites, let's understand what HTML is and why it's important.</p>
+            
+            <h3>What Does HTML Stand For?</h3>
+            <p><strong>HTML</strong> stands for <strong>HyperText Markup Language</strong>. Let's break this down:</p>
+            <ul>
+                <li><strong>HyperText:</strong> Text with links (the "hyper" part means it goes beyond regular text)</li>
+                <li><strong>Markup:</strong> Tags that mark up or label content</li>
+                <li><strong>Language:</strong> A system of communication that computers understand</li>
+            </ul>
+
+            <h3>What Does HTML Do?</h3>
+            <p>HTML is the building block of all websites. It structures and organizes content on the internet. When you visit a website, you're looking at HTML content displayed in your browser.</p>
+
+            <h3>Why Learn HTML?</h3>
+            <ul>
+                <li>HTML is the foundation of web development</li>
+                <li>It's easy to learn and beginner-friendly</li>
+                <li>You'll create your first web page quickly</li>
+                <li>It works with CSS (styling) and JavaScript (interactivity)</li>
+                <li>Every web developer needs to know HTML</li>
+            </ul>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Think of HTML like the skeleton of a building. CSS is the paint and decorations, and JavaScript makes it interactive!
+            </div>
+        </div>
+
+        <!-- Lesson 1: HTML Structure -->
+        <div class="lesson">
+            <h2>Lesson 1: Basic HTML Structure</h2>
+            <p>Every HTML document has a basic structure. Let's learn the essential parts:</p>
+
+            <h3>The Basic Template</h3>
+            <p>Here's the simplest HTML structure:</p>
+
+            <div class="code-block">
+                <code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code>
+            </div>
+
+            <h3>Understanding Each Part</h3>
+            <ul>
+                <li><strong>&lt;!DOCTYPE html&gt;</strong> - Tells the browser this is an HTML5 document</li>
+                <li><strong>&lt;html&gt;</strong> - The root element that contains everything</li>
+                <li><strong>&lt;head&gt;</strong> - Contains information about the page (not shown on screen)</li>
+                <li><strong>&lt;title&gt;</strong> - The page title shown in the browser tab</li>
+                <li><strong>&lt;body&gt;</strong> - Contains all visible content</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Example:</strong> The &lt;title&gt; tag shows "My First Page" in the browser tab, while the &lt;h1&gt; heading shows on the actual page.
+            </div>
+
+            <div class="exercise-box">
+                <h4>Practice Exercise:</h4>
+                <ol>
+                    <li>Create a new file called "first-page.html"</li>
+                    <li>Copy the basic template above into your file</li>
+                    <li>Change the title to your name</li>
+                    <li>Change the &lt;h1&gt; text to "Welcome to My Website"</li>
+                    <li>Open the file in your web browser and see your first webpage!</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Lesson 2: Headings and Paragraphs -->
+        <div class="lesson">
+            <h2>Lesson 2: Headings and Paragraphs</h2>
+            <p>Headings and paragraphs are the most common elements you'll use to organize content.</p>
+
+            <h3>HTML Headings</h3>
+            <p>HTML has six heading levels, from &lt;h1&gt; (most important) to &lt;h6&gt; (least important):</p>
+
+            <div class="code-block">
+                <code>&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h2&gt;Subheading&lt;/h2&gt;
+&lt;h3&gt;Sub-subheading&lt;/h3&gt;
+&lt;h4&gt;Less Important&lt;/h4&gt;
+&lt;h5&gt;Even Less Important&lt;/h5&gt;
+&lt;h6&gt;Least Important&lt;/h6&gt;</code>
+            </div>
+
+            <div class="example-box">
+                <strong>Example:</strong> Use &lt;h1&gt; for your page title, &lt;h2&gt; for section titles, and &lt;h3&gt; for subsections. Don't skip heading levels.
+            </div>
+
+            <h3>Paragraphs</h3>
+            <p>Use the &lt;p&gt; tag to create paragraphs:</p>
+
+            <div class="code-block">
+                <code>&lt;p&gt;This is a paragraph. It can contain multiple sentences about a topic.&lt;/p&gt;
+&lt;p&gt;This is another paragraph. Each paragraph is separated from the others.&lt;/p&gt;</code>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> The browser automatically adds space between paragraphs. You don't need to add extra line breaks in your code.
+            </div>
+
+            <div class="exercise-box">
+                <h4>Practice Exercise:</h4>
+                <ol>
+                    <li>Update your first-page.html with the following structure:</li>
+                    <li>Add an &lt;h1&gt; for your name or title</li>
+                    <li>Add an &lt;h2&gt; called "About Me"</li>
+                    <li>Write a paragraph about yourself using &lt;p&gt;</li>
+                    <li>Add an &lt;h2&gt; called "My Skills"</li>
+                    <li>Write another paragraph about your skills</li>
+                    <li>Save and refresh your browser to see the changes</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Lesson 3: Lists -->
+        <div class="lesson">
+            <h2>Lesson 3: Creating Lists</h2>
+            <p>Lists help you organize information in an easy-to-read format. There are two main types of lists.</p>
+
+            <h3>Unordered Lists (with bullets)</h3>
+            <p>Use &lt;ul&gt; for unordered lists and &lt;li&gt; for list items:</p>
+
+            <div class="code-block">
+                <code>&lt;ul&gt;
+    &lt;li&gt;Item one&lt;/li&gt;
+    &lt;li&gt;Item two&lt;/li&gt;
+    &lt;li&gt;Item three&lt;/li&gt;
+&lt;/ul&gt;</code>
+            </div>
+
+            <h3>Ordered Lists (with numbers)</h3>
+            <p>Use &lt;ol&gt; for ordered lists:</p>
+
+            <div class="code-block">
+                <code>&lt;ol&gt;
+    &lt;li&gt;First step&lt;/li&gt;
+    &lt;li&gt;Second step&lt;/li&gt;
+    &lt;li&gt;Third step&lt;/li&gt;
+&lt;/ol&gt;</code>
+            </div>
+
+            <div class="example-box">
+                <strong>Example:</strong>
+                <ul>
+                    <li>Use &lt;ul&gt; for shopping lists, features, or anything without order</li>
+                    <li>Use &lt;ol&gt; for recipes, instructions, or rankings</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Practice Exercise:</h4>
+                <ol>
+                    <li>Add a new &lt;h2&gt; called "My Favorite Foods"</li>
+                    <li>Create an unordered list of 5 foods you like</li>
+                    <li>Add another &lt;h2&gt; called "Steps to Learn HTML"</li>
+                    <li>Create an ordered list of 5 steps to learning HTML</li>
+                    <li>Save and view your updated webpage</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Lesson 4: Links and Images -->
+        <div class="lesson">
+            <h2>Lesson 4: Links and Images</h2>
+            <p>Links and images make websites interactive and visually appealing.</p>
+
+            <h3>Creating Links</h3>
+            <p>Use the &lt;a&gt; tag to create links. The "href" tells the browser where to go:</p>
+
+            <div class="code-block">
+                <code>&lt;a href="https://www.google.com"&gt;Click here to visit Google&lt;/a&gt;
+&lt;a href="page2.html"&gt;Go to my second page&lt;/a&gt;</code>
+            </div>
+
+            <div class="example-box">
+                <strong>Example:</strong>
+                <ul>
+                    <li><strong>External links:</strong> href="https://example.com" (full web address)</li>
+                    <li><strong>Internal links:</strong> href="about.html" (file in same folder)</li>
+                </ul>
+            </div>
+
+            <h3>Adding Images</h3>
+            <p>Use the &lt;img&gt; tag to display images. Note: &lt;img&gt; doesn't need a closing tag:</p>
+
+            <div class="code-block">
+                <code>&lt;img src="image.jpg" alt="Description of image"&gt;
+&lt;img src="https://example.com/photo.png" alt="A photo"&gt;</code>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> The "alt" attribute is important! It describes the image for people using screen readers and shows if the image doesn't load.
+            </div>
+
+            <div class="exercise-box">
+                <h4>Practice Exercise:</h4>
+                <ol>
+                    <li>Add a link to your favorite website using &lt;a&gt;</li>
+                    <li>Find a free image online (unsplash.com or pixabay.com)</li>
+                    <li>Save the image URL</li>
+                    <li>Add the image using &lt;img src="URL" alt="description"&gt;</li>
+                    <li>Test that both the link and image work</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Lesson 5: Text Formatting -->
+        <div class="lesson">
+            <h2>Lesson 5: Text Formatting</h2>
+            <p>HTML provides tags to make text bold, italic, and more.</p>
+
+            <h3>Common Text Formatting Tags</h3>
+
+            <div class="code-block">
+                <code>&lt;strong&gt;This text is bold (important)&lt;/strong&gt;
+&lt;b&gt;This text is also bold&lt;/b&gt;
+
+&lt;em&gt;This text is italicized (emphasized)&lt;/em&gt;
+&lt;i&gt;This text is also italicized&lt;/i&gt;
+
+&lt;u&gt;This text is underlined&lt;/u&gt;
+
+&lt;mark&gt;This text is highlighted&lt;/mark&gt;
+
+&lt;small&gt;This text is smaller&lt;/small&gt;
+
+&lt;del&gt;This text is deleted (strikethrough)&lt;/del&gt;</code>
+            </div>
+
+            <div class="example-box">
+                <strong>Example:</strong>
+                <ul>
+                    <li>Use &lt;strong&gt; and &lt;em&gt; for semantic meaning (meaning matters)</li>
+                    <li>Use &lt;b&gt; and &lt;i&gt; for just styling (just looks matter)</li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Semantic HTML helps search engines and screen readers understand your content better!
+            </div>
+
+            <div class="exercise-box">
+                <h4>Practice Exercise:</h4>
+                <ol>
+                    <li>Add a new paragraph to your page</li>
+                    <li>Use &lt;strong&gt; to make an important word bold</li>
+                    <li>Use &lt;em&gt; to italicize a key phrase</li>
+                    <li>Use &lt;mark&gt; to highlight something interesting</li>
+                    <li>Save and check how it looks</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Lesson 6: Buttons and Forms -->
+        <div class="lesson">
+            <h2>Lesson 6: Introduction to Buttons</h2>
+            <p>Buttons are interactive elements that users can click.</p>
+
+            <h3>Creating a Button</h3>
+
+            <div class="code-block">
+                <code>&lt;button&gt;Click Me!&lt;/button&gt;
+&lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;button type="reset"&gt;Reset&lt;/button&gt;</code>
+            </div>
+
+            <h3>Button vs Link</h3>
+            <ul>
+                <li><strong>Links (&lt;a&gt;):</strong> Navigate to a new page or URL</li>
+                <li><strong>Buttons (&lt;button&gt;):</strong> Trigger actions (submit forms, show/hide content)</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Example:</strong> A button might submit a form, while a link takes you to a new page.
+            </div>
+
+            <div class="exercise-box">
+                <h4>Practice Exercise:</h4>
+                <ol>
+                    <li>Add a new section called "Interact"</li>
+                    <li>Add a button with text "Click Me!"</li>
+                    <li>Add another button with different text</li>
+                    <li>Save and view your page with the new buttons</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Course Summary -->
+                <div class="lesson exam-box">
+            <h2>HTML Basics Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>Which tag creates a link?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="a"> a</label>
+                    <label><input type="radio" name="q1" value="img"> img</label>
+                    <label><input type="radio" name="q1" value="p"> p</label>
+                    <label><input type="radio" name="q1" value="div"> div</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which tag is used for the browser tab title?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="title"> title</label>
+                    <label><input type="radio" name="q2" value="head"> head</label>
+                    <label><input type="radio" name="q2" value="body"> body</label>
+                    <label><input type="radio" name="q2" value="meta"> meta</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>Which tag does not require a closing tag?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="img"> img</label>
+                    <label><input type="radio" name="q3" value="div"> div</label>
+                    <label><input type="radio" name="q3" value="span"> span</label>
+                    <label><input type="radio" name="q3" value="p"> p</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>What does HTML stand for?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="HyperText Markup Language"> HyperText Markup Language</label>
+                    <label><input type="radio" name="q4" value="HighText Modern Language"> HighText Modern Language</label>
+                    <label><input type="radio" name="q4" value="HyperText Making Language"> HyperText Making Language</label>
+                    <label><input type="radio" name="q4" value="HyperText Machine Logic"> HyperText Machine Logic</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>Which tag defines a paragraph?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="p"> p</label>
+                    <label><input type="radio" name="q5" value="h1"> h1</label>
+                    <label><input type="radio" name="q5" value="a"> a</label>
+                    <label><input type="radio" name="q5" value="section"> section</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the HTML Basics exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary: HTML Basics</h2>
+            
+            <h3>What You've Learned</h3>
+            <ul>
+                <li><strong>HTML Structure:</strong> Every page has DOCTYPE, html, head, and body tags</li>
+                <li><strong>Headings:</strong> Use &lt;h1&gt; through &lt;h6&gt; to organize content</li>
+                <li><strong>Paragraphs:</strong> Use &lt;p&gt; to create text blocks</li>
+                <li><strong>Lists:</strong> Use &lt;ul&gt; for bullets and &lt;ol&gt; for numbers</li>
+                <li><strong>Links:</strong> Use &lt;a href="URL"&gt; to create clickable links</li>
+                <li><strong>Images:</strong> Use &lt;img src="URL" alt="text"&gt; to display pictures</li>
+                <li><strong>Text Formatting:</strong> Make text bold, italic, or highlighted</li>
+                <li><strong>Buttons:</strong> Create interactive clickable buttons</li>
+            </ul>
+
+            <h3>Key Concepts to Remember</h3>
+            <ul>
+                <li>HTML tags come in pairs (opening and closing), except self-closing tags like &lt;img&gt;</li>
+                <li>Always use the "alt" attribute for images</li>
+                <li>Semantic HTML is important for accessibility and SEO</li>
+                <li>HTML provides structure; CSS provides styling</li>
+                <li>Indentation and clean code are important for readability</li>
+            </ul>
+
+            <h3>Next Steps</h3>
+            <ul>
+                <li>Practice creating more HTML pages</li>
+                <li>Learn CSS to style your HTML pages</li>
+                <li>Learn JavaScript to make your pages interactive</li>
+                <li>Build a personal portfolio website</li>
+                <li>Keep coding and practicing!</li>
+            </ul>
+
+            <h3>Common HTML Tags Quick Reference</h3>
+            <div class="code-block">
+                <code>&lt;p&gt; - Paragraph
+&lt;h1&gt;-&lt;h6&gt; - Headings
+&lt;a&gt; - Link
+&lt;img&gt; - Image
+&lt;ul&gt; - Unordered list
+&lt;ol&gt; - Ordered list
+&lt;li&gt; - List item
+&lt;strong&gt; - Bold/Important
+&lt;em&gt; - Italic/Emphasized
+&lt;button&gt; - Button
+&lt;div&gt; - Container/Division
+&lt;span&gt; - Inline container</code>
+            </div>
+        </div>
+
+        <!-- Final Challenge -->
+        <div class="lesson">
+            <h2>Final Challenge: Build a Complete Page</h2>
+            <p>Now that you've learned HTML basics, try this challenge:</p>
+
+            <h3>Create a "My Resume" or "My Portfolio" Page</h3>
+            <p>Use everything you've learned to create a complete page with:</p>
+            <ul>
+                <li>A proper HTML structure with DOCTYPE, head, and body</li>
+                <li>A title in the browser tab</li>
+                <li>Your name as an &lt;h1&gt; heading</li>
+                <li>An "About Me" section with a paragraph</li>
+                <li>A "Skills" section with an unordered list</li>
+                <li>An "Experience" section with an ordered list</li>
+                <li>A link to your social media or email</li>
+                <li>Text formatting (bold, italic) in at least one section</li>
+                <li>A button at the bottom labeled "Contact Me"</li>
+            </ul>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> This challenge will give you practice with all the concepts you've learned. Take your time and have fun!
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 CodeLearn - HTML Basics Course. Keep learning and keep coding!</p>
+        <p><a href="index.html" style="color: #4dd0e1; text-decoration: none;">← Back to Home</a></p>
+    </footer>
+
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "a", "q2": "title", "q3": "img", "q4": "HyperText Markup Language", "q5": "p"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+
+

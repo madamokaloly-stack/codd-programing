@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database & SQL - CodeLearn</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Arial',sans-serif;line-height:1.6;color:#333;background:#f5f5f5;}
+        .header{background:#07689f;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 2rem;}
+        .logo{font-size:1.8rem;font-weight:bold;color:white;}
+        .nav-links{display:flex;list-style:none;gap:1.5rem;}
+        .nav-links a{color:white;text-decoration:none;font-weight:500;}
+        .container{max-width:900px;margin:0 auto;padding:2rem;}
+        .course-header{background:linear-gradient(135deg,#07689f 0%,#0892a5 100%);color:white;padding:3rem 2rem;border-radius:8px;margin-bottom:2rem;text-align:center;}
+        .course-header h1{font-size:2.5rem;margin-bottom:.5rem;}
+        .lesson{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .lesson h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .lesson p{margin-bottom:1rem;}
+        .code-block{background:#f4f4f4;border-left:4px solid #4dd0e1;padding:1rem;margin:1rem 0;border-radius:4px;font-family:'Courier New',monospace;font-size:.95rem;overflow-x:auto;}
+        .exercise-box{background:#f3e5f5;border-left:4px solid #7b1fa2;padding:1.5rem;margin:1.5rem 0;border-radius:4px;}
+        .exercise-box h4{color:#7b1fa2;margin-bottom:.8rem;}
+        .summary-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:1.5rem;margin:2rem 0;border-radius:4px;}
+        .summary-box h2{color:#2e7d32;border-bottom:3px solid #2e7d32;padding-bottom:.5rem;}
+        .summary-box ul{margin-left:1.5rem;line-height:1.8;}
+        .back-button{display:inline-block;margin-bottom:2rem;padding:10px 20px;background:#ff6b6b;color:white;text-decoration:none;border-radius:5px;}
+        .back-button:hover{background:#ff5252;}
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+        <div class="course-header">
+            <h1>Database & SQL</h1>
+            <p>Learn how to store, query, and manage data using SQL databases.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Introduction</h2>
+            <p>Databases store structured data. SQL lets you create tables, insert records, and query data.</p>
+            <p>This course shows basic commands for working with relational databases.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 1: Database Concepts</h2>
+            <p>Key concepts:</p>
+            <ul>
+                <li>Table: collection of rows and columns.</li>
+                <li>Row: one record in a table.</li>
+                <li>Column: field in a row.</li>
+                <li>Primary key: unique identifier for rows.</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 2: SQL SELECT and INSERT</h2>
+            <p>Use <code>SELECT</code> to read data and <code>INSERT</code> to add data.</p>
+            <div class="code-block"><code>SELECT * FROM students;
+
+INSERT INTO students (name, age, city)
+VALUES ('Ava', 22, 'Boston');</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a table called <code>students</code>.</li>
+                    <li>Insert three student records.</li>
+                    <li>Select all records from the table.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 3: Filtering and Sorting</h2>
+            <p>Use <code>WHERE</code> to filter rows and <code>ORDER BY</code> to sort data.</p>
+            <div class="code-block"><code>SELECT * FROM students
+WHERE age &gt; 20
+ORDER BY name ASC;</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Select students older than 18.</li>
+                    <li>Order results by age descending.</li>
+                    <li>Try selecting one student by name.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 4: UPDATE and DELETE</h2>
+            <p>Use <code>UPDATE</code> to change records and <code>DELETE</code> to remove them.</p>
+            <div class="code-block"><code>UPDATE students
+SET city = 'Seattle'
+WHERE name = 'Ava';
+
+DELETE FROM students
+WHERE age &lt; 18;</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Update a student's city.</li>
+                    <li>Delete a student record by name.</li>
+                    <li>Select the table to confirm changes.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 5: Joining Tables</h2>
+            <p>Joins let you combine data from multiple tables. Use <code>INNER JOIN</code> to match rows.</p>
+            <div class="code-block"><code>SELECT orders.id, customers.name, orders.total
+FROM orders
+INNER JOIN customers
+ON orders.customer_id = customers.id;</code></div>
+            <p>This returns order details with customer names.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a <code>customers</code> table.</li>
+                    <li>Create an <code>orders</code> table with a customer_id field.</li>
+                    <li>Write a join query to show orders with customer names.</li>
+                </ol>
+            </div>
+        </div>
+
+                <div class="lesson exam-box">
+            <h2>Database & SQL Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>Which SQL keyword reads data?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="SELECT"> SELECT</label>
+                    <label><input type="radio" name="q1" value="INSERT"> INSERT</label>
+                    <label><input type="radio" name="q1" value="UPDATE"> UPDATE</label>
+                    <label><input type="radio" name="q1" value="DELETE"> DELETE</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which command adds a new row?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="INSERT INTO"> INSERT INTO</label>
+                    <label><input type="radio" name="q2" value="CREATE TABLE"> CREATE TABLE</label>
+                    <label><input type="radio" name="q2" value="SELECT FROM"> SELECT FROM</label>
+                    <label><input type="radio" name="q2" value="UPDATE SET"> UPDATE SET</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>Which clause filters rows?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="WHERE"> WHERE</label>
+                    <label><input type="radio" name="q3" value="GROUP BY"> GROUP BY</label>
+                    <label><input type="radio" name="q3" value="HAVING"> HAVING</label>
+                    <label><input type="radio" name="q3" value="ORDER BY"> ORDER BY</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>Which command updates existing data?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="UPDATE"> UPDATE</label>
+                    <label><input type="radio" name="q4" value="DELETE"> DELETE</label>
+                    <label><input type="radio" name="q4" value="CREATE"> CREATE</label>
+                    <label><input type="radio" name="q4" value="SELECT"> SELECT</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>Which keyword joins tables?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="INNER JOIN"> INNER JOIN</label>
+                    <label><input type="radio" name="q5" value="LEFT JOIN"> LEFT JOIN</label>
+                    <label><input type="radio" name="q5" value="UNION"> UNION</label>
+                    <label><input type="radio" name="q5" value="GROUP BY"> GROUP BY</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the Database & SQL exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary</h2>
+            <ul>
+                <li>Databases store data in tables.</li>
+                <li>Use <code>SELECT</code> to read and <code>INSERT</code> to add data.</li>
+                <li><code>WHERE</code> filters rows and <code>ORDER BY</code> sorts results.</li>
+                <li><code>UPDATE</code> changes records; <code>DELETE</code> removes them.</li>
+                <li>Joins combine related data from multiple tables.</li>
+            </ul>
+            <p>Try building a small database with tables and queries to practice.</p>
+        </div>
+    </div>
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "SELECT", "q2": "INSERT INTO", "q3": "WHERE", "q4": "UPDATE", "q5": "INNER JOIN"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+

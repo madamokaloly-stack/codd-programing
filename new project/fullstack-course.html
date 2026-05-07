@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Web Development - CodeLearn</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Arial',sans-serif;line-height:1.6;color:#333;background:#f5f5f5;}
+        .header{background:#07689f;padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 2rem;}
+        .logo{font-size:1.8rem;font-weight:bold;color:white;}
+        .nav-links{display:flex;list-style:none;gap:1.5rem;}
+        .nav-links a{color:white;text-decoration:none;font-weight:500;}
+        .container{max-width:900px;margin:0 auto;padding:2rem;}
+        .course-header{background:linear-gradient(135deg,#07689f 0%,#0892a5 100%);color:white;padding:3rem 2rem;border-radius:8px;margin-bottom:2rem;text-align:center;}
+        .course-header h1{font-size:2.5rem;margin-bottom:.5rem;}
+        .lesson{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .lesson h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .lesson h3{color:#0892a5;margin-top:1.5rem;margin-bottom:.8rem;}
+        .lesson p{margin-bottom:1rem;}
+        .code-block{background:#f4f4f4;border-left:4px solid #4dd0e1;padding:1rem;margin:1rem 0;border-radius:4px;font-family:'Courier New',monospace;font-size:.95rem;overflow-x:auto;}
+        .exercise-box{background:#f3e5f5;border-left:4px solid #7b1fa2;padding:1.5rem;margin:1.5rem 0;border-radius:4px;}
+        .exercise-box h4{color:#7b1fa2;margin-bottom:.8rem;}
+        .summary-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:1.5rem;margin:2rem 0;border-radius:4px;}
+        .summary-box h2{color:#2e7d32;border-bottom:3px solid #2e7d32;padding-bottom:.5rem;}
+        .summary-box ul{margin-left:1.5rem;line-height:1.8;}
+        .back-button{display:inline-block;margin-bottom:2rem;padding:10px 20px;background:#ff6b6b;color:white;text-decoration:none;border-radius:5px;}
+        .back-button:hover{background:#ff5252;}
+            .exam-box{background:white;padding:2rem;margin-bottom:2rem;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        .exam-box h2{color:#07689f;margin-bottom:1rem;border-bottom:3px solid #4dd0e1;padding-bottom:.5rem;}
+        .exam-question{margin-bottom:1.3rem;}
+        .exam-question h3{color:#0892a5;margin-bottom:.5rem;}
+        .exam-options label{display:block;cursor:pointer;margin-bottom:0.6rem;transition:background 0.2s ease;padding:0.5rem;border-radius:5px;}
+        .exam-options input{margin-right:0.8rem;}
+        .exam-options label:hover{background:#e3f2fd;}
+        .exam-submit{background:#0892a5;color:white;padding:0.9rem 1.6rem;border:none;border-radius:6px;font-size:1rem;cursor:pointer;transition:background 0.3s ease;}
+        .exam-submit:hover{background:#07689f;}
+        .score-result{display:none;margin-top:1rem;padding:1rem;border-radius:8px;background:#e8f5e9;color:#2e7d32;}
+        .certificate-box{display:none;background:linear-gradient(135deg,#4dd0e1,#07689f);color:white;padding:2rem;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);margin-top:1.5rem;}
+        .certificate-box h2{margin-bottom:0.8rem;}
+        .certificate-badge{display:inline-block;background:white;color:#07689f;padding:1rem 1.5rem;border-radius:999px;font-weight:700;margin-top:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.2);}</style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">CodeLearn</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Courses</a>
+        <div class="course-header">
+            <h1>Full Stack Web Development</h1>
+            <p>Learn how to build both frontend and backend code for complete web apps.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Introduction</h2>
+            <p>Full stack web development means building both the front part of a website that users see and the back part that powers the app behind the scenes.</p>
+            <p>In this course, you will learn how to work with HTML, CSS, JavaScript, backend APIs, and databases together.</p>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 1: Frontend Basics</h2>
+            <p>The frontend is what users see. It uses HTML, CSS, and JavaScript to create the page and make it interactive.</p>
+            <div class="code-block"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My App&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;button id="clickMe"&gt;Click Me&lt;/button&gt;
+    &lt;script&gt;
+      document.getElementById('clickMe').addEventListener('click', () =&gt; {
+        alert('Hello from the frontend!');
+      });
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a simple HTML page with a heading and a button.</li>
+                    <li>Add a script that shows an alert when the button is clicked.</li>
+                    <li>Open the page in a browser to test it.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 2: Backend Basics</h2>
+            <p>The backend runs on a server. It sends data to the frontend and stores information.</p>
+            <div class="code-block"><code>const express = require('express');
+const app = express();
+
+app.get('/api/message', (req, res) =&gt; {
+  res.json({ message: 'Hello from the backend!' });
+});
+
+app.listen(3000, () =&gt; {
+  console.log('Backend server running on http://localhost:3000');
+});</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Use Node.js and Express to create a backend route.</li>
+                    <li>Return a JSON message from the route.</li>
+                    <li>Open <code>/api/message</code> in the browser to view the response.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 3: Connecting Frontend to Backend</h2>
+            <p>Use JavaScript <code>fetch</code> to get data from the backend and show it on the page.</p>
+            <div class="code-block"><code>fetch('/api/message')
+  .then(response =&gt; response.json())
+  .then(data =&gt; {
+    document.getElementById('output').textContent = data.message;
+  });</code></div>
+            <p>This code asks the backend for data and updates the page with the answer.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Add a <code>&lt;div id="output"&gt;&lt;/div&gt;</code> element to your frontend page.</li>
+                    <li>Use <code>fetch</code> to get JSON from the backend.</li>
+                    <li>Display the response inside the <code>output</code> element.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 4: Storing Data with a Database</h2>
+            <p>Databases store information that your app can read and write later.</p>
+            <div class="code-block"><code>const sqlite3 = require('sqlite3').verbose();
+const db = new sqlite3.Database(':memory:');
+
+db.serialize(() =&gt; {
+  db.run('CREATE TABLE users (name TEXT, email TEXT)');
+  db.run('INSERT INTO users VALUES (?, ?)', ['Alice', 'alice@example.com']);
+  db.each('SELECT name, email FROM users', (err, row) =&gt; {
+    console.log(row.name + ': ' + row.email);
+  });
+});</code></div>
+            <p>This example creates a small in-memory database and reads user records.</p>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Install SQLite3 or another simple database library.</li>
+                    <li>Create a table for products, users, or tasks.</li>
+                    <li>Insert at least one record and read it back.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h2>Lesson 5: Building a Full App</h2>
+            <p>Combine frontend, backend, and database code to make a complete app.</p>
+            <p>Example flow:</p>
+            <ul>
+                <li>Frontend asks backend for data</li>
+                <li>Backend reads or writes to the database</li>
+                <li>Frontend shows the results to the user</li>
+            </ul>
+            <div class="code-block"><code>app.get('/api/tasks', (req, res) =&gt; {
+  db.all('SELECT * FROM tasks', [], (err, rows) =&gt; {
+    res.json(rows);
+  });
+});</code></div>
+            <div class="exercise-box">
+                <h4>Practice Exercise</h4>
+                <ol>
+                    <li>Create a page that lists items from the backend.</li>
+                    <li>Build a backend endpoint that returns items from the database.</li>
+                    <li>Use frontend JavaScript to fetch and show the item list.</li>
+                </ol>
+            </div>
+        </div>
+
+                <div class="lesson exam-box">
+            <h2>Full Stack Web Development Exam</h2>
+            <p>Complete this short exam to test your knowledge. Score 80% or higher to earn a certificate.</p>
+            <form id="exam-form">
+            <div class="exam-question">
+                <h3>Question 1</h3>
+                <p>Which tool builds the frontend page markup?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q1" value="HTML"> HTML</label>
+                    <label><input type="radio" name="q1" value="Java"> Java</label>
+                    <label><input type="radio" name="q1" value="SQL"> SQL</label>
+                    <label><input type="radio" name="q1" value="Python"> Python</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 2</h3>
+                <p>Which language adds interactivity to the frontend?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q2" value="JavaScript"> JavaScript</label>
+                    <label><input type="radio" name="q2" value="CSS"> CSS</label>
+                    <label><input type="radio" name="q2" value="SQL"> SQL</label>
+                    <label><input type="radio" name="q2" value="HTML"> HTML</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 3</h3>
+                <p>Which Node.js library is often used to build APIs?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q3" value="Express"> Express</label>
+                    <label><input type="radio" name="q3" value="React"> React</label>
+                    <label><input type="radio" name="q3" value="Vue"> Vue</label>
+                    <label><input type="radio" name="q3" value="Angular"> Angular</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 4</h3>
+                <p>Which database command reads records?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q4" value="SELECT"> SELECT</label>
+                    <label><input type="radio" name="q4" value="INSERT"> INSERT</label>
+                    <label><input type="radio" name="q4" value="UPDATE"> UPDATE</label>
+                    <label><input type="radio" name="q4" value="DELETE"> DELETE</label>
+                </div>
+            </div>
+            <div class="exam-question">
+                <h3>Question 5</h3>
+                <p>What does API stand for?</p>
+                <div class="exam-options">
+                    <label><input type="radio" name="q5" value="Application Programming Interface"> Application Programming Interface</label>
+                    <label><input type="radio" name="q5" value="Advanced Programming Internet"> Advanced Programming Internet</label>
+                    <label><input type="radio" name="q5" value="Application Process Input"> Application Process Input</label>
+                    <label><input type="radio" name="q5" value="Automated Programming Interface"> Automated Programming Interface</label>
+                </div>
+            </div>
+                <button type="button" class="exam-submit" onclick="submitExam()">Submit Exam</button>
+            </form>
+            <div id="exam-result" class="score-result"></div>
+            <div id="certificate-box" class="certificate-box">
+                <h2>Certificate of Completion</h2>
+                <p>Congratulations! You passed the Full Stack Web Development exam.</p>
+                <p>Your score: <strong><span id="certificate-score"></span>%</strong></p>
+                <div class="certificate-badge">CERTIFIED</div>
+                <p>Keep learning and build your next project!</p>
+            </div>
+        </div><div class="summary-box">
+            <h2>Course Summary</h2>
+            <ul>
+                <li>Full stack developers build both frontend and backend code.</li>
+                <li>Frontend uses HTML, CSS, and JavaScript to show pages.</li>
+                <li>Backend uses Node.js and Express to serve data.</li>
+                <li>Frontend can request backend data using <code>fetch</code>.</li>
+                <li>Databases store the data your app needs.</li>
+            </ul>
+            <p>Keep practicing by building a small app that shows frontend data from a backend API.</p>
+        </div>
+    </div>
+    <script>
+        function submitExam() {
+            const form = document.getElementById('exam-form');
+            const answers = {"q1": "HTML", "q2": "JavaScript", "q3": "Express", "q4": "SELECT", "q5": "Application Programming Interface"};
+            let correct = 0;
+            for (const key in answers) {
+                const selected = form.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) {
+                    correct += 1;
+                }
+            }
+            const score = Math.round((correct / Object.keys(answers).length) * 100);
+            const result = document.getElementById('exam-result');
+            const certificateBox = document.getElementById('certificate-box');
+            const certificateScore = document.getElementById('certificate-score');
+            result.style.display = 'block';
+            certificateScore.textContent = score;
+            if (score >= 80) {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Great work! You passed the exam.`;
+                certificateBox.style.display = 'block';
+            } else {
+                result.textContent = `You scored ${score}% (${correct} out of ${Object.keys(answers).length} correct). Keep studying and try again to earn your certificate.`;
+                certificateBox.style.display = 'none';
+            }
+        }
+    </script></body>
+</html>
+
